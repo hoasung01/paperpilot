@@ -6,7 +6,7 @@ then practice trading them with a $10,000 virtual portfolio at live
 prices — no wallet, no real money, no risk.
 
 - **Live demo:** https://paperpilot-1f6.pages.dev/ (static demo with real captured data; see `demo-dist/`)
-- **Demo video:** TODO
+- **Demo video:** https://www.youtube.com/watch?v=4YR2GkJo-6c (Unlisted, 1:41)
 - **Repository:** https://github.com/hoasung01/paperpilot
 
 ![Momentum board](screenshots/board.png)
