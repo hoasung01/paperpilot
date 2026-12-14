@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperPilot — paper-trade Solana momentum with zero risk</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #131a30; --panel2: #0f1528; --line: #24304f;
+    --text: #e8ecf6; --muted: #93a0bd; --accent: #4cc38a; --accent2: #f5b544;
+    --bad: #f26d6d; --good: #4cc38a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 48px; }
+  header h1 { margin: 0; font-size: 30px; letter-spacing: .2px; }
+  header h1 .plane { color: var(--accent); }
+  .tagline { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+  .banner {
+    margin: 16px 0; padding: 12px 16px; border: 1px solid var(--accent2);
+    border-radius: 10px; background: rgba(245,181,68,.08); font-size: 14px;
+  }
+  .banner.demo { border-color: var(--accent); background: rgba(76,195,138,.08); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
+  .card .value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  h2 { font-size: 19px; margin: 28px 0 6px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; background: var(--panel2); }
+  td.l, th.l { text-align: left; }
+  tbody tr.row { cursor: pointer; }
+  tbody tr.row:hover { background: rgba(76,195,138,.06); }
+  .sym { font-weight: 700; }
+  .name { color: var(--muted); font-size: 12px; }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .scorebar { display: inline-block; width: 64px; height: 8px; border-radius: 4px; background: #263154; vertical-align: middle; margin-right: 8px; overflow: hidden; }
+  .scorebar i { display: block; height: 100%; background: var(--accent); }
+  .scorebar i.mid { background: var(--accent2); }
+  .scorebar i.low { background: var(--bad); }
+  .reasons { color: var(--muted); font-size: 12.5px; white-space: normal; text-align: left; line-height: 1.5; }
+  .flag { color: var(--accent2); }
+  .detail { display: none; margin-top: 16px; padding: 18px; }
+  .detail.open { display: block; }
+  .detail h3 { margin: 0 0 4px; font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+  .grid .cell { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .grid .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+  .grid .value { font-size: 17px; font-weight: 600; margin-top: 4px; }
+  input[type=number], input[type=text] {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 8px; padding: 9px 12px; font-size: 14px; width: 160px;
+  }
+  button {
+    background: var(--accent); color: #06281a; border: 0; border-radius: 8px;
+    padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  button.secondary { background: #263154; color: var(--text); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .tradebox { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .msg { margin-top: 10px; font-size: 14px; }
+  .msg.err { color: var(--bad); } .msg.ok { color: var(--good); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 36px; line-height: 1.6; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin: 6px 0 12px; flex-wrap: wrap; }
+  .toolbar .when { color: var(--muted); font-size: 13px; }
+  @media (max-width: 900px) {
+    .cards, .grid { grid-template-columns: repeat(2, 1fr); }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="plane">✈</span> PaperPilot</h1>
+    <p class="tagline">Paper-trade Solana momentum with zero risk. Live signals, a $10,000 virtual portfolio, real prices — no wallet, no real money.</p>
+  </header>
+
+  <div class="banner" id="banner">
+    <strong>Paper trading only.</strong> Every trade here is simulated with virtual money at live market prices. Nothing is bought or sold on-chain, and this is <strong>not financial advice</strong>.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="label">Portfolio value</div><div class="value" id="c-total">—</div><div class="sub" id="c-pnl">—</div></div>
+    <div class="card"><div class="label">Virtual cash</div><div class="value" id="c-cash">—</div><div class="sub">of $10,000 starting balance</div></div>
+    <div class="card"><div class="label">In positions</div><div class="value" id="c-pos">—</div><div class="sub" id="c-posn">—</div></div>
+    <div class="card"><div class="label">Paper trades</div><div class="value" id="c-trades">—</div><div class="sub">buys + sells this session</div></div>
+  </div>
+
+  <h2>Momentum board</h2>
+  <p class="hint">Live Solana pools from CoinGecko (trending + top by volume), ranked by a transparent 0–100 signal score: buy pressure, volume vs liquidity, unique traders, 1h price momentum, and liquidity depth. Thin or brand-new pools are capped — click a row to see why, and to paper-trade it.</p>
+  <div class="toolbar">
+    <button id="refresh" class="secondary">↻ Refresh live data</button>
+    <span class="when" id="board-when"></span>
+  </div>
+  <div class="panel">
+    <table>
+      <thead><tr>
+        <th class="l">#</th><th class="l">Token</th><th>Price</th><th>1h %</th>
+        <th class="hide-sm">FDV</th><th>Liquidity</th><th>Vol 24h</th>
+        <th class="hide-sm">Buys/Sells 1h</th><th class="hide-sm">Traders 24h</th>
+        <th class="hide-sm">Pool age</th><th class="l">Signal score</th>
+      </tr></thead>
+      <tbody id="board-body"><tr><td class="l" colspan="11">Loading live board…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel detail" id="detail"></div>
+
+  <h2>Your paper positions</h2>
+  <p class="hint">Marked to live CoinGecko prices. Sell part of a position by dollar amount, or all of it.</p>
+  <div class="panel">
+    <table>
+      <thead><tr>
+        <th class="l">Token</th><th>Qty</th><th>Avg entry</th><th>Now</th>
+        <th>Value</th><th>P&amp;L</th><th class="l">Sell (virtual $)</th>
+      </tr></thead>
+      <tbody id="pos-body"><tr><td class="l" colspan="7">No positions yet — pick a token from the board above.</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Trade history</h2>
+  <div class="panel">
+    <table>
+      <thead><tr>
+        <th class="l">Time (UTC)</th><th class="l">Side</th><th class="l">Token</th>
+        <th>Amount</th><th>Qty</th><th>Price</th><th>Realized P&amp;L</th>
+      </tr></thead>
+      <tbody id="trade-body"><tr><td class="l" colspan="7">No paper trades yet.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="toolbar" style="margin-top:18px">
+    <button id="reset" class="secondary">Reset portfolio to $10,000</button>
+    <span class="msg" id="global-msg"></span>
+  </div>
+
+  <footer>
+    Data by CoinGecko API · Solana network · Prices, pools and trader counts are live CoinGecko onchain data; the signal score is PaperPilot's own transparent formula (see README).<br>
+    Paper trading only — virtual money, no real trades are placed, no fees or slippage are simulated. Not financial advice. Momentum can reverse in minutes; that is exactly what the paper account is for.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const DEMO = window.PAPERPILOT_DEMO || null;
+const $ = (id) => document.getElementById(id);
+
+function fmtMoney(v) {
+  if (v === null || v === undefined) return "—";
+  const sign = v < 0 ? "-" : "";
+  return sign + "$" + Math.abs(v).toLocaleString("en-US", {maximumFractionDigits: 0});
+}
+function fmtMoney2(v) {
+  if (v === null || v === undefined) return "—";
+  const sign = v < 0 ? "-" : "";
+  return sign + "$" + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function fmtPrice(v) {
+  if (v === null || v === undefined) return "—";
+  if (v >= 1) return "$" + v.toLocaleString("en-US", {maximumFractionDigits: 2});
+  return "$" + v.toPrecision(4);
+}
+function fmtPct(v) {
+  if (v === null || v === undefined) return "—";
+  return (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+}
+function fmtAge(hours) {
+  if (hours === null || hours === undefined) return "—";
+  if (hours < 1) return Math.round(hours * 60) + "m";
+  if (hours < 48) return hours.toFixed(1) + "h";
+  return Math.round(hours / 24) + "d";
+}
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function scoreClass(s) { return s >= 65 ? "" : (s >= 40 ? "mid" : "low"); }
+
+let boardRows = [];
+let selectedMint = null;
+
+function renderBoard(board) {
+  boardRows = board.rows || [];
+  $("board-when").textContent = "Captured " + (board.captured_at || "") + " UTC · Data by CoinGecko API";
+  const body = $("board-body");
+  if (!boardRows.length) {
+    body.innerHTML = '<tr><td class="l" colspan="11">No board data.</td></tr>';
+    return;
+  }
+  body.innerHTML = boardRows.map((r, i) => `
+    <tr class="row" data-mint="${esc(r.mint)}">
+      <td class="l">${i + 1}</td>
+      <td class="l"><span class="sym">${esc(r.symbol)}</span><br><span class="name">${esc(r.name)} · ${esc(r.dex || "")}</span></td>
+      <td>${fmtPrice(r.price_usd)}</td>
+      <td class="${r.price_change_1h_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.price_change_1h_pct)}</td>
+      <td class="hide-sm">${fmtMoney(r.fdv_usd)}</td>
+      <td>${fmtMoney(r.liquidity_usd)}</td>
+      <td>${fmtMoney(r.volume_24h_usd)}</td>
+      <td class="hide-sm">${r.buys_1h.toLocaleString()} / ${r.sells_1h.toLocaleString()}</td>
+      <td class="hide-sm">${r.unique_traders_24h.toLocaleString()}</td>
+      <td class="hide-sm">${fmtAge(r.pool_age_hours)}</td>
+      <td class="l"><span class="scorebar"><i class="${scoreClass(r.signal_score)}" style="width:${r.signal_score}%"></i></span><strong>${r.signal_score.toFixed(0)}</strong></td>
+    </tr>
+    <tr class="why" id="why-${esc(r.mint)}" style="display:none">
+      <td></td>
+      <td class="reasons" colspan="10">
+        ${r.reasons.map(esc).join(" · ")}
+        ${r.flags && r.flags.length ? '<br><span class="flag">⚠ ' + r.flags.map(esc).join("; ") + "</span>" : ""}
+      </td>
+    </tr>`).join("");
+  body.querySelectorAll("tr.row").forEach((tr) => {
+    tr.addEventListener("click", () => selectToken(tr.dataset.mint));
+  });
+}
+
+function renderPortfolio(p) {
+  $("c-total").textContent = fmtMoney2(p.total_value_usd);
+  const pnl = $("c-pnl");
+  pnl.textContent = (p.total_pnl_usd >= 0 ? "+" : "") + fmtMoney2(p.total_pnl_usd) +
+    " (" + fmtPct(p.total_pnl_pct) + ") vs $10,000 start";
+  pnl.className = "sub " + (p.total_pnl_usd >= 0 ? "pos" : "neg");
+  $("c-cash").textContent = fmtMoney2(p.cash_usd);
+  $("c-pos").textContent = fmtMoney2(p.positions_value_usd);
+  $("c-posn").textContent = p.positions.length + " open position" + (p.positions.length === 1 ? "" : "s");
+  $("c-trades").textContent = p.trades.length;
+
+  const body = $("pos-body");
+  if (!p.positions.length) {
+    body.innerHTML = '<tr><td class="l" colspan="7">No positions yet — pick a token from the board above.</td></tr>';
+  } else {
+    body.innerHTML = p.positions.map((pos) => `
+      <tr>
+        <td class="l"><span class="sym">${esc(pos.symbol)}</span><br><span class="name">${esc(pos.name || "")}</span></td>
+        <td>${pos.qty.toLocaleString("en-US", {maximumFractionDigits: 4})}</td>
+        <td>${fmtPrice(pos.avg_entry_price)}</td>
+        <td>${fmtPrice(pos.current_price)}</td>
+        <td>${fmtMoney2(pos.value_usd)}</td>
+        <td class="${(pos.pnl_usd || 0) >= 0 ? "pos" : "neg"}">${pos.pnl_usd === null ? "—" : fmtMoney2(pos.pnl_usd) + " (" + fmtPct(pos.pnl_pct) + ")"}</td>
+        <td class="l">
+          <input type="number" min="0" step="any" placeholder="$ amount" id="sell-${esc(pos.mint)}" ${DEMO ? "disabled" : ""}>
+          <button data-sell="${esc(pos.mint)}" ${DEMO ? "disabled" : ""}>Sell</button>
+          <button class="secondary" data-sellall="${esc(pos.mint)}" ${DEMO ? "disabled" : ""}>Sell all</button>
+        </td>
+      </tr>`).join("");
+    body.querySelectorAll("[data-sell]").forEach((b) =>
+      b.addEventListener("click", () => doSell(b.dataset.sell, false)));
+    body.querySelectorAll("[data-sellall]").forEach((b) =>
+      b.addEventListener("click", () => doSell(b.dataset.sellall, true)));
+  }
+
+  const tb = $("trade-body");
+  if (!p.trades.length) {
+    tb.innerHTML = '<tr><td class="l" colspan="7">No paper trades yet.</td></tr>';
+  } else {
+    tb.innerHTML = p.trades.slice().reverse().map((t) => `
+      <tr>
+        <td class="l">${esc(t.at)}</td>
+        <td class="l ${t.side === "buy" ? "pos" : "neg"}"><strong>${esc(t.side.toUpperCase())}</strong></td>
+        <td class="l"><span class="sym">${esc(t.symbol)}</span></td>
+        <td>${fmtMoney2(t.usd)}</td>
+        <td>${t.qty.toLocaleString("en-US", {maximumFractionDigits: 4})}</td>
+        <td>${fmtPrice(t.price)}</td>
+        <td class="${(t.realized_pnl_usd || 0) >= 0 ? "pos" : "neg"}">${t.realized_pnl_usd === undefined ? "—" : fmtMoney2(t.realized_pnl_usd)}</td>
+      </tr>`).join("");
+  }
+}
+
+function selectToken(mint, scroll) {
+  selectedMint = mint;
+  document.querySelectorAll("tr.why").forEach((tr) => { tr.style.display = "none"; });
+  const why = $("why-" + mint);
+  if (why) why.style.display = "";
+  const row = boardRows.find((r) => r.mint === mint);
+  const d = $("detail");
+  if (!row) { d.className = "panel detail"; return; }
+  d.className = "panel detail open";
+  d.innerHTML = `
+    <h3>${esc(row.symbol)} <span class="name">${esc(row.name)}</span></h3>
+    <div class="name">Mint ${esc(row.mint)} · pool ${esc(row.pool_name || "")} on ${esc(row.dex || "")}</div>
+    <div class="grid">
+      <div class="cell"><div class="label">Price</div><div class="value">${fmtPrice(row.price_usd)}</div></div>
+      <div class="cell"><div class="label">Signal score</div><div class="value">${row.signal_score.toFixed(0)} / 100</div></div>
+      <div class="cell"><div class="label">Liquidity</div><div class="value">${fmtMoney(row.liquidity_usd)}</div></div>
+      <div class="cell"><div class="label">Volume 24h</div><div class="value">${fmtMoney(row.volume_24h_usd)}</div></div>
+      <div class="cell"><div class="label">FDV</div><div class="value">${fmtMoney(row.fdv_usd)}</div></div>
+      <div class="cell"><div class="label">Buys / sells 1h</div><div class="value">${row.buys_1h.toLocaleString()} / ${row.sells_1h.toLocaleString()}</div></div>
+      <div class="cell"><div class="label">Traders 24h</div><div class="value">${row.unique_traders_24h.toLocaleString()}</div></div>
+      <div class="cell"><div class="label">Pool age</div><div class="value">${fmtAge(row.pool_age_hours)}</div></div>
+    </div>
+    <p class="reasons">${row.reasons.map(esc).join(" · ")}
+    ${row.flags && row.flags.length ? '<br><span class="flag">⚠ ' + row.flags.map(esc).join("; ") + "</span>" : ""}</p>
+    <p>
+      <a href="https://solscan.io/token/${esc(row.mint)}" target="_blank" rel="noopener">View on Solscan</a> ·
+      <a href="https://www.geckoterminal.com/solana/tokens/${esc(row.mint)}" target="_blank" rel="noopener">View on GeckoTerminal</a>
+    </p>
+    <div class="tradebox">
+      <label for="buy-usd">Paper-buy (virtual $)</label>
+      <input type="number" id="buy-usd" min="0" step="any" value="250" ${DEMO ? "disabled" : ""}>
+      <button id="buy-btn" ${DEMO ? "disabled" : ""}>Buy at live price</button>
+      <span class="msg" id="buy-msg"></span>
+    </div>`;
+  const btn = $("buy-btn");
+  if (btn && !DEMO) btn.addEventListener("click", doBuy);
+  if (scroll !== false) d.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+async function refresh() {
+  if (DEMO) return;
+  $("board-when").textContent = "Loading…";
+  try {
+    const [board, portfolio] = await Promise.all([
+      api("/api/board"), api("/api/portfolio"),
+    ]);
+    renderBoard(board);
+    renderPortfolio(portfolio);
+    if (selectedMint) selectToken(selectedMint);
+  } catch (e) {
+    $("board-when").textContent = "Could not load live data: " + e.message;
+  }
+}
+
+async function doBuy() {
+  const usd = parseFloat($("buy-usd").value);
+  const msg = $("buy-msg");
+  msg.className = "msg"; msg.textContent = "Buying at live price…";
+  try {
+    const r = await api("/api/buy", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({address: selectedMint, usd: usd}),
+    });
+    renderPortfolio(r.portfolio);
+    msg.className = "msg ok";
+    msg.textContent = "Bought " + fmtMoney2(r.trade.usd) + " of " + r.trade.symbol +
+      " at " + fmtPrice(r.trade.price) + " (paper).";
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = e.message;
+  }
+}
+
+async function doSell(mint, all) {
+  const msg = $("global-msg");
+  const usd = all ? "all" : parseFloat(($("sell-" + mint) || {}).value);
+  msg.className = "msg"; msg.textContent = "Selling at live price…";
+  try {
+    const r = await api("/api/sell", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({address: mint, usd: usd}),
+    });
+    renderPortfolio(r.portfolio);
+    msg.className = "msg ok";
+    msg.textContent = "Sold " + fmtMoney2(r.trade.usd) + " of " + r.trade.symbol +
+      " (paper), realized P&L " + fmtMoney2(r.trade.realized_pnl_usd) + ".";
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = e.message;
+  }
+}
+
+if (DEMO) {
+  const banner = $("banner");
+  banner.className = "banner demo";
+  banner.innerHTML = "<strong>Live demo with real data captured " + esc(DEMO.captured_label) +
+    ".</strong> The board, portfolio and trades below are a real PaperPilot session at live CoinGecko prices. " +
+    "Trading buttons are disabled here — run the local server from the GitHub repo to paper-trade live. " +
+    "Paper trading only, not financial advice.";
+  $("refresh").disabled = true;
+  $("reset").disabled = true;
+  renderBoard(DEMO.board);
+  renderPortfolio(DEMO.portfolio);
+  if (boardRows.length) selectToken(boardRows[0].mint, false);
+} else {
+  $("refresh").addEventListener("click", refresh);
+  $("reset").addEventListener("click", async () => {
+    try {
+      await api("/api/reset", {method: "POST"});
+      await refresh();
+      const msg = $("global-msg");
+      msg.className = "msg ok"; msg.textContent = "Portfolio reset to $10,000 virtual cash.";
+    } catch (e) {
+      const msg = $("global-msg");
+      msg.className = "msg err"; msg.textContent = e.message;
+    }
+  });
+  refresh();
+}
+</script>
+</body>
+</html>

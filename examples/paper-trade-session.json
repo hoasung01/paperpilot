@@ -1,0 +1,357 @@
+{
+  "description": "Worked paper-trade session at live CoinGecko prices. Virtual money only; no real trades were placed.",
+  "board_captured_at": "2026-12-14T16:31:38Z",
+  "picked_from_board": {
+    "symbol": "Starknet",
+    "name": "Starknet",
+    "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+    "signal_score": 87.2,
+    "reasons": [
+      "Buy pressure 77% in the last hour (4655 buys vs 1369 sells)",
+      "24h volume is 267.26x the pool liquidity",
+      "2,948 unique traders in 24h",
+      "Price +15.2% in the last hour",
+      "Pool liquidity $127,142"
+    ]
+  },
+  "steps": [
+    {
+      "action": "buy $500 of top board token",
+      "at": "2026-12-14T16:31:46Z",
+      "result": {
+        "trade": {
+          "side": "buy",
+          "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+          "symbol": "Starknet",
+          "usd": 500.0,
+          "qty": 368712.9219382085,
+          "price": 0.001356068557,
+          "at": "2026-12-14T16:31:45Z"
+        },
+        "portfolio": {
+          "cash_usd": 9500.0,
+          "positions_value_usd": 500.0,
+          "total_value_usd": 10000.0,
+          "total_pnl_usd": 0.0,
+          "total_pnl_pct": 0.0,
+          "positions": [
+            {
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "name": "Starknet",
+              "qty": 368712.9219382085,
+              "avg_entry_price": 0.001356068557,
+              "cost_basis_usd": 500.0,
+              "current_price": 0.001356068557,
+              "value_usd": 500.0,
+              "pnl_usd": 0.0,
+              "pnl_pct": 0.0
+            }
+          ],
+          "unpriced": [],
+          "trades": [
+            {
+              "side": "buy",
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "usd": 500.0,
+              "qty": 368712.9219382085,
+              "price": 0.001356068557,
+              "at": "2026-12-14T16:31:45Z"
+            }
+          ],
+          "captured_at": "2026-12-14T16:31:46Z",
+          "attribution": "Data by CoinGecko API",
+          "disclaimer": "Paper trading only \u2014 virtual money, no real trades are placed. Not financial advice."
+        }
+      }
+    },
+    {
+      "action": "buy $1000 of SOL",
+      "at": "2026-12-14T16:31:53Z",
+      "result": {
+        "trade": {
+          "side": "buy",
+          "mint": "So11111111111111111111111111111111111111112",
+          "symbol": "SOL",
+          "usd": 1000.0,
+          "qty": 17.369195772844325,
+          "price": 57.5731895177,
+          "at": "2026-12-14T16:31:50Z"
+        },
+        "portfolio": {
+          "cash_usd": 8500.0,
+          "positions_value_usd": 1500.0,
+          "total_value_usd": 10000.0,
+          "total_pnl_usd": 0.0,
+          "total_pnl_pct": 0.0,
+          "positions": [
+            {
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "name": "Starknet",
+              "qty": 368712.9219382085,
+              "avg_entry_price": 0.001356068557,
+              "cost_basis_usd": 500.0,
+              "current_price": 0.001356068557,
+              "value_usd": 500.0,
+              "pnl_usd": 0.0,
+              "pnl_pct": 0.0
+            },
+            {
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "name": "Wrapped SOL",
+              "qty": 17.369195772844325,
+              "avg_entry_price": 57.5731895177,
+              "cost_basis_usd": 1000.0,
+              "current_price": 57.5731895177,
+              "value_usd": 1000.0,
+              "pnl_usd": 0.0,
+              "pnl_pct": 0.0
+            }
+          ],
+          "unpriced": [],
+          "trades": [
+            {
+              "side": "buy",
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "usd": 500.0,
+              "qty": 368712.9219382085,
+              "price": 0.001356068557,
+              "at": "2026-12-14T16:31:45Z"
+            },
+            {
+              "side": "buy",
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "usd": 1000.0,
+              "qty": 17.369195772844325,
+              "price": 57.5731895177,
+              "at": "2026-12-14T16:31:50Z"
+            }
+          ],
+          "captured_at": "2026-12-14T16:31:53Z",
+          "attribution": "Data by CoinGecko API",
+          "disclaimer": "Paper trading only \u2014 virtual money, no real trades are placed. Not financial advice."
+        }
+      }
+    },
+    {
+      "action": "mark to market after ~75s",
+      "at": "2026-12-14T16:33:10Z",
+      "result": {
+        "cash_usd": 8500.0,
+        "positions_value_usd": 1504.07,
+        "total_value_usd": 10004.07,
+        "total_pnl_usd": 4.07,
+        "total_pnl_pct": 0.04,
+        "positions": [
+          {
+            "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+            "symbol": "Starknet",
+            "name": "Starknet",
+            "qty": 368712.9219382085,
+            "avg_entry_price": 0.001356068557,
+            "cost_basis_usd": 500.0,
+            "current_price": 0.001367117964,
+            "value_usd": 504.07,
+            "pnl_usd": 4.07,
+            "pnl_pct": 0.81
+          },
+          {
+            "mint": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "name": "Wrapped SOL",
+            "qty": 17.369195772844325,
+            "avg_entry_price": 57.5731895177,
+            "cost_basis_usd": 1000.0,
+            "current_price": 57.5731895177,
+            "value_usd": 1000.0,
+            "pnl_usd": 0.0,
+            "pnl_pct": 0.0
+          }
+        ],
+        "unpriced": [],
+        "trades": [
+          {
+            "side": "buy",
+            "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+            "symbol": "Starknet",
+            "usd": 500.0,
+            "qty": 368712.9219382085,
+            "price": 0.001356068557,
+            "at": "2026-12-14T16:31:45Z"
+          },
+          {
+            "side": "buy",
+            "mint": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "usd": 1000.0,
+            "qty": 17.369195772844325,
+            "price": 57.5731895177,
+            "at": "2026-12-14T16:31:50Z"
+          }
+        ],
+        "captured_at": "2026-12-14T16:33:10Z",
+        "attribution": "Data by CoinGecko API",
+        "disclaimer": "Paper trading only \u2014 virtual money, no real trades are placed. Not financial advice."
+      }
+    },
+    {
+      "action": "sell $100 of top board token",
+      "at": "2026-12-14T16:33:14Z",
+      "result": {
+        "trade": {
+          "side": "sell",
+          "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+          "symbol": "Starknet",
+          "usd": 100.0,
+          "qty": 73146.57742292676,
+          "price": 0.001367117964,
+          "realized_pnl_usd": 0.81,
+          "at": "2026-12-14T16:33:11Z"
+        },
+        "portfolio": {
+          "cash_usd": 8600.0,
+          "positions_value_usd": 1404.07,
+          "total_value_usd": 10004.07,
+          "total_pnl_usd": 4.07,
+          "total_pnl_pct": 0.04,
+          "positions": [
+            {
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "name": "Starknet",
+              "qty": 295566.34451528173,
+              "avg_entry_price": 0.001356068557,
+              "cost_basis_usd": 400.81,
+              "current_price": 0.001367117964,
+              "value_usd": 404.07,
+              "pnl_usd": 3.27,
+              "pnl_pct": 0.81
+            },
+            {
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "name": "Wrapped SOL",
+              "qty": 17.369195772844325,
+              "avg_entry_price": 57.5731895177,
+              "cost_basis_usd": 1000.0,
+              "current_price": 57.5731895177,
+              "value_usd": 1000.0,
+              "pnl_usd": 0.0,
+              "pnl_pct": 0.0
+            }
+          ],
+          "unpriced": [],
+          "trades": [
+            {
+              "side": "buy",
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "usd": 500.0,
+              "qty": 368712.9219382085,
+              "price": 0.001356068557,
+              "at": "2026-12-14T16:31:45Z"
+            },
+            {
+              "side": "buy",
+              "mint": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "usd": 1000.0,
+              "qty": 17.369195772844325,
+              "price": 57.5731895177,
+              "at": "2026-12-14T16:31:50Z"
+            },
+            {
+              "side": "sell",
+              "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "symbol": "Starknet",
+              "usd": 100.0,
+              "qty": 73146.57742292676,
+              "price": 0.001367117964,
+              "realized_pnl_usd": 0.81,
+              "at": "2026-12-14T16:33:11Z"
+            }
+          ],
+          "captured_at": "2026-12-14T16:33:14Z",
+          "attribution": "Data by CoinGecko API",
+          "disclaimer": "Paper trading only \u2014 virtual money, no real trades are placed. Not financial advice."
+        }
+      }
+    },
+    {
+      "action": "final portfolio",
+      "at": "2026-12-14T16:33:16Z",
+      "result": {
+        "cash_usd": 8600.0,
+        "positions_value_usd": 1404.07,
+        "total_value_usd": 10004.07,
+        "total_pnl_usd": 4.07,
+        "total_pnl_pct": 0.04,
+        "positions": [
+          {
+            "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+            "symbol": "Starknet",
+            "name": "Starknet",
+            "qty": 295566.34451528173,
+            "avg_entry_price": 0.001356068557,
+            "cost_basis_usd": 400.81,
+            "current_price": 0.001367117964,
+            "value_usd": 404.07,
+            "pnl_usd": 3.27,
+            "pnl_pct": 0.81
+          },
+          {
+            "mint": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "name": "Wrapped SOL",
+            "qty": 17.369195772844325,
+            "avg_entry_price": 57.5731895177,
+            "cost_basis_usd": 1000.0,
+            "current_price": 57.5731895177,
+            "value_usd": 1000.0,
+            "pnl_usd": 0.0,
+            "pnl_pct": 0.0
+          }
+        ],
+        "unpriced": [],
+        "trades": [
+          {
+            "side": "buy",
+            "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+            "symbol": "Starknet",
+            "usd": 500.0,
+            "qty": 368712.9219382085,
+            "price": 0.001356068557,
+            "at": "2026-12-14T16:31:45Z"
+          },
+          {
+            "side": "buy",
+            "mint": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "usd": 1000.0,
+            "qty": 17.369195772844325,
+            "price": 57.5731895177,
+            "at": "2026-12-14T16:31:50Z"
+          },
+          {
+            "side": "sell",
+            "mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+            "symbol": "Starknet",
+            "usd": 100.0,
+            "qty": 73146.57742292676,
+            "price": 0.001367117964,
+            "realized_pnl_usd": 0.81,
+            "at": "2026-12-14T16:33:11Z"
+          }
+        ],
+        "captured_at": "2026-12-14T16:33:16Z",
+        "attribution": "Data by CoinGecko API",
+        "disclaimer": "Paper trading only \u2014 virtual money, no real trades are placed. Not financial advice."
+      }
+    }
+  ]
+}
